@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito</title>
+    <link rel="stylesheet" href="assent/style.css">
+    <style>
+        #formulario-pago input {
+            padding: 10px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        #formulario-pago button {
+            padding: 10px 20px;
+            background-color: #008000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #formulario-pago button:hover {
+            background-color: #005c00;
+        }
+    </style>
+</head>
+<body class="body">
+    <div class="tarjeta">
+        <header>
+            <img src="imagenes/g1051.png" alt="logoo" class="logo">
+            <h1 class="titulo">MALLPHONE</h1>
+        </header>
+        <nav class="nav">
+            <a href="inicio.html" class="inicio"><img src="imagenes/inicio.png" alt="inicio" class="inicioimg"></a>
+            <a href="compra.html" class="compra"><img src="imagenes/letrac.png" alt="letrac" class="letrac"></a>
+            <a href="venta.html" class="venta"><img src="imagenes/letrav.png" alt="letrav" class="letrav"> </a>
+            <a href="informacion.html" class="info"><img src="imagenes/Letrai.png" alt="letrai" class="letrai"> </a>
+        </nav>
+    </div>
+
+    <section id="carrito-productos" class="carrito-productos"></section>
+
+    <div class="resumen-compra" id="resumen-compra" style="display: none;">
+        <h3>Total: $<span id="total-carrito"></span></h3>
+        <p>Saldo disponible: $<span id="saldo-tarjeta">5.000.000</span></p>
+        <button id="btn-proceder-pago">Proceder al pago</button>
+    </div>
+
+    <div id="formulario-pago" style="display: none; text-align: center;">
+        <h3>Datos de pago</h3>
+        <input type="text" id="numero-tarjeta" placeholder="N° de tarjeta (12 dígitos)" maxlength="12"><br><br>
+        <input type="text" id="vencimiento" placeholder="Vencimiento (MM/AA)" maxlength="5"><br><br>
+        <input type="text" id="cvv" placeholder="CVV (3 dígitos)" maxlength="3"><br><br>
+        <button id="btn-comprar">Comprar</button>
+    </div>
+
+    <div id="mensaje-final" style="display: none; text-align: center; margin-top: 30px;">
+        <img src="imagenes/camion.png" alt="camion" style="width: 150px;">
+        <h2>¡Gracias por tu compra!</h2>
+    </div>
+
+    <script>
+        const contenedor = document.getElementById("carrito-productos");
+        const productos = JSON.parse(localStorage.getItem("carrito")) || [];
+        const formularioPago = document.getElementById("formulario-pago");
+        const mensajeFinal = document.getElementById("mensaje-final");
+        const resumen = document.getElementById("resumen-compra");
+        const totalElemento = document.getElementById("total-carrito");
+
+        const saldoDisponible = 5000000;
+
+        const tarjetaValida = {
+            numero: "123456789123",
+            vencimiento: "12/34",
+            cvv: "123"
+        };
+
+        function calcularTotal() {
+            let total = 0;
+            productos.forEach(p => {
+                total += parseInt(p.precio.replace(/\./g, ""));
+            });
+            return total;
+        }
+
+        function renderizarProductos() {
+    contenedor.innerHTML = "";
+
+    if (productos.length === 0) {
+        contenedor.innerHTML = "<p style='text-align:center;'>El carrito está vacío.</p>";
+        resumen.style.display = "none";
+        return;
+    }
+
+    // Agrupar productos por nombre
+    const productosAgrupados = {};
+    productos.forEach(p => {
+        const key = p.nombre;
+        if (!productosAgrupados[key]) {
+            productosAgrupados[key] = { ...p, cantidad: 1 };
+        } else {
+            productosAgrupados[key].cantidad++;
+        }
+    });
+
+    Object.entries(productosAgrupados).forEach(([nombre, producto], index) => {
+        const div = document.createElement("div");
+        div.classList.add("producto-carrito");
+        div.style.position = "relative";
+
+        div.innerHTML = `
+            <div style="position: absolute; top: 10px; right: 10px; background: red; color: white; padding: 5px 10px; border-radius: 50%; font-weight: bold;">
+                x${producto.cantidad}
+            </div>
+            <img src="${producto.imagen}" alt="${producto.nombre}" class="imagen-carrito">
+            <h3>${producto.nombre}</h3>
+            <p><strong>Precio:</strong> $${producto.precio}</p>
+            <p><strong>Batería:</strong> ${producto.bateria}</p>
+            <p><strong>Detalles:</strong> ${producto.detalles}</p>
+            <button class="eliminar" data-nombre="${producto.nombre}">Eliminar del carrito</button>
+            <hr>
+        `;
+        contenedor.appendChild(div);
+    });
+
+    const total = calcularTotal();
+    totalElemento.textContent = total.toLocaleString("es-AR");
+    resumen.style.display = "block";
+
+    document.querySelectorAll(".eliminar").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            const nombre = e.target.getAttribute("data-nombre");
+            // Eliminar TODOS los productos con ese nombre
+            const nuevosProductos = productos.filter(p => p.nombre !== nombre);
+            localStorage.setItem("carrito", JSON.stringify(nuevosProductos));
+            location.reload();
+        });
+    });
+}
+
+
+        document.getElementById("btn-proceder-pago").addEventListener("click", () => {
+            formularioPago.style.display = "block";
+
+            // Limpiar valores para que el usuario los escriba manualmente
+            document.getElementById("numero-tarjeta").value = "";
+            document.getElementById("vencimiento").value = "";
+            document.getElementById("cvv").value = "";
+
+            window.scrollTo(0, document.body.scrollHeight);
+        });
+
+        document.getElementById("btn-comprar").addEventListener("click", () => {
+            const numero = document.getElementById("numero-tarjeta").value.trim();
+            const venc = document.getElementById("vencimiento").value.trim();
+            const cvv = document.getElementById("cvv").value.trim();
+            const total = calcularTotal();
+
+            const numeroValido = /^[0-9]{12}$/.test(numero);
+            const vencValido = /^(0[1-9]|1[0-2])\/\d{2}$/.test(venc);
+            const cvvValido = /^[0-9]{3}$/.test(cvv);
+
+            if (!numeroValido) {
+                alert("El número de tarjeta debe tener 12 dígitos.");
+                return;
+            }
+
+            if (!vencValido) {
+                alert("El vencimiento debe tener el formato MM/AA.");
+                return;
+            }
+
+            if (!cvvValido) {
+                alert("El CVV debe tener 3 dígitos.");
+                return;
+            }
+
+            if (total > saldoDisponible) {
+                alert("Fondos insuficientes. No se puede procesar el pago.");
+                return;
+            }
+
+            if (
+                numero === tarjetaValida.numero &&
+                venc === tarjetaValida.vencimiento &&
+                cvv === tarjetaValida.cvv
+            ) {
+                localStorage.removeItem("carrito");
+                formularioPago.style.display = "none";
+                contenedor.style.display = "none";
+                resumen.style.display = "none";
+                mensajeFinal.innerHTML = `
+                    <img src="imagenes/camion.png" alt="camion" style="width: 150px;">
+                    <h2>¡Gracias por su compra, señor Maletto!</h2>
+                    <h2>¡Sigue viendo nuestra pagina!</h2>
+                `;
+                mensajeFinal.style.display = "block";
+            } else {
+                alert("Los datos de la tarjeta no son válidos.");
+            }
+        });
+
+        renderizarProductos();
+    </script>
+</body>
+</html>

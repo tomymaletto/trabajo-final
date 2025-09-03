@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venta</title>
+    <link rel="stylesheet" href="assent/style.css">
+</head>
+<body>
+    <div class="tarjeta">
+        <header>
+            <img src="imagenes/g1051.png" alt="logoo" class="logo">
+            <h1 class="titulo">MALLPHONE</h1>
+        </header>
+        <nav class="nav">
+            <a href="inicio.html" class="inicio"><img src="imagenes/inicio.png" alt="inicio" class="inicioimg"></a>
+            <a href="compra.html" class="compra"><img src="imagenes/letrac.png" alt="letrac" class="letrac"></a>
+            <a href="venta.html" class="venta"><img src="imagenes/letrav.png" alt="letrav" class="letrav"> </a>
+            <a href="informacion.html" class="info"><img src="imagenes/Letrai.png" alt="letrai" class="letrai"> </a>
+            <a href="carrito.html" class="carrito"><img src="imagenes/carrito.png" alt="carrito" class="carritoimg"></a>
+        </nav>
+    </div>
+    
+    <main class="contenedor">
+        <div class="tarjeta-formulario" id="formulario">
+            <h2>Ingresa tu Celular</h2>
+            <form>
+                <div class="campo">
+                    <label for="modelo">Modelo:</label>
+                    <select id="modelo">
+                        <option value=""></option>
+                        <option value="iphone11">Iphone 11</option>
+                        <option value="iphone11pro">Iphone 11 Pro</option>
+                        <option value="iphone13">Iphone 13</option>
+                        <option value="iphone13pro">Iphone 13 Pro</option>
+                        <option value="iphone15">Iphone 15</option>
+                        <option value="iphone15pro">Iphone 15 Pro</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="ebateria">Bateria:</label>
+                    <select id="bateria">
+                        <option value=""></option>
+                        <option value="100">100%</option>
+                        <option value="99">99%</option>
+                        <option value="98">98%</option>
+                        <option value="97">97%</option>
+                        <option value="96">96%</option>
+                        <option value="95">95%</option>
+                        <option value="94">94%</option>
+                        <option value="93">93%</option>
+                        <option value="92">92%</option>
+                        <option value="91">91%</option>
+                        <option value="90">90%</option>
+                        <option value="89">89%</option>
+                    </select>
+                </div>
+
+
+
+                <div class="campo">
+                    <label for="estado">Estado:</label>
+                    <select id="estado">
+                        <option value=""></option>
+                        <option value="muybien">Muy Bien</option>
+                        <option value="safable">Safable</option>
+                        <option value="malestado">Mal Estado</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="detalles">Detalles:</label>
+                    <select id="detalles">
+                        <option value=""></option>
+                        <option value="notiene">No tiene</option>
+                        <option value="tiene">Tiene</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="uso">Años de Uso:</label>
+                    <select id="uso">
+                        <option value=""></option>
+                        <option value="1">1 Año</option>
+                        <option value="2">2 Años</option>
+                        <option value="3">3 Años</option>
+                    </select>
+                </div>
+
+                
+            </form>
+            <button onclick="calcularPrecio()">Enviar</button>
+        </div>
+
+        <div class="tarjeta-formulario" id="formulario2" style="display: none;">
+            <h2>Recibimos tu celular a : </h2>
+            <h3 id="precio"></h3>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

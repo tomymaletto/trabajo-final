@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra</title>
+    <link rel="stylesheet" href="assent/style.css">
+</head>
+<body class="body">
+    <div class="tarjeta">
+        <header>
+            <img src="imagenes/g1051.png" alt="logoo" class="logo">
+            <H1 class="titulo">
+                MALLPHONE
+            </H1>
+        </header>
+        <nav class="nav">
+            <a href="inicio.html" class="inicio"><img src="imagenes/inicio.png" alt="inicio" class="inicioimg"></a>
+            <a href="compra.html" class="compra"><img src="imagenes/letrac.png" alt="letrac" class="letrac"></a>
+            <a href="venta.html" class="venta"><img src="imagenes/letrav.png" alt="letrav" class="letrav"> </a>
+            <a href="informacion.html" class="info"><img src="imagenes/Letrai.png" alt="letrai" class="letrai"> </a>
+            <div class="carrito-container">
+                <a href="carrito.html" class="carrito">
+                    <img src="imagenes/carrito.png" alt="carrito" class="carritoimg">
+                    <span id="contador-carrito">0</span>
+                </a>
+            </div>
+            
+
+        </nav>
+    </div>
+    <h2 class="catalogo">
+        Catalogo de celulares
+        
+    </h2>
+    <section class="primerafila">  
+        <div class="t1">
+            <div class="t1-1"> 
+                <img src="imagenes/iphone11-removebg-preview.png" alt="iphone11" class="iphone11">
+            </div>
+            <h4>
+                Iphone 11
+                <br>
+                <br>
+                Precio: $400.000
+                <br>
+                Bateria: 99%
+                <br>
+                Detalles: No tiene 
+
+            </h4>
+            <button class="boton-carrito">Agregar al carrito</button>
+        </div>
+        <div class="t1">
+            <div class="t1-1">
+                <img src="imagenes/iphone_13-removebg-preview.png" alt="iphone13" class="iphone13">
+            </div>
+            <h4>
+                Iphone 13
+                <br>
+                <br>
+                Precio: $575.000
+                <br>
+                Bateria: 100%
+                <br>
+                Detalles: No tiene 
+
+            </h4>
+            <button class="boton-carrito">Agregar al carrito</button>
+        </div>
+
+        <div class="t1">
+            <div class="t1-1">
+                <img src="imagenes/iphone15-removebg-preview.png" alt="iphone15" class="iphone15">
+            </div>
+        
+            <h4>
+                Iphone 15
+                <br>
+                <br>
+                Precio: $810.000
+                <br>
+                Bateria: 98%
+                <br>
+                Detalles: No tiene 
+
+            </h4>
+            <button class="boton-carrito">Agregar al carrito</button>
+            
+        </div>
+        
+    </section>
+    <section class="segundafila">
+        <div class="t2">
+            <div class="t1-1">
+                <img src="imagenes/iphone_11_pro-removebg-preview.png" alt="iphone11pro" class="iphone11pro">
+             </div>
+            <h4>
+                Iphone 11 pro
+                <br>
+                <br>
+                Precio: $450.000
+                <br>
+                Bateria: 100%
+                <br>
+                Detalles: No tiene
+            </h4>
+            <button class="boton-carrito">Agregar al carrito</button>
+            
+
+        </div>
+
+        <div class="t2">
+            <div class="t1-1">
+                <img src="imagenes/iphone_13_pro-removebg-preview.png" alt="iphone13pro" class="iphone13pro">
+            </div>
+            <h4>
+                Iphone 13 pro 
+                <br>
+                <br>
+                Precio: $730.000
+                <br>
+                Bateria: 100%
+                <br>
+                Detalles: No tiene
+            </h4>
+            <button class="boton-carrito">Agregar al carrito</button>
+            
+        </div>
+
+        <div class="t2">
+            <div class="t1-1">
+                <img src="imagenes/iphone_15_pro_max-removebg-preview.png" alt="iphone15pro" class="iphone15pro">
+            </div>
+            <h4>
+                Iphone 15 pro
+                <br>
+                <br>
+                Precio: $870.000
+                <br>
+                Bateria: 100%
+                <br>
+                Detalles: No tiene
+            </h4>
+            <button class="boton-carrito">Agregar al carrito</button>
+           
+        </div>
+    </section>
+
+    <script>
+        let contador = 0;
+        const botones = document.querySelectorAll(".boton-carrito");
+        const contadorElemento = document.getElementById("contador-carrito");
+    
+       
+        let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+        contador = carrito.length;
+        if (contador > 0) {
+            contadorElemento.textContent = contador;
+            contadorElemento.style.display = "inline-block";
+        }
+    
+        botones.forEach((boton, index) => {
+            boton.addEventListener("click", () => {
+                const tarjeta = boton.parentElement;
+                const nombre = tarjeta.querySelector("h4").innerHTML.split("<br>")[0].trim();
+                const precio = tarjeta.querySelector("h4").innerHTML.match(/Precio:.*?\$([\d.]+)/)[1];
+                const bateria = tarjeta.querySelector("h4").innerHTML.match(/Bateria:.*?(\d+%)/)[1];
+                const detalles = tarjeta.querySelector("h4").innerHTML.match(/Detalles: (.+)/)[1];
+                const imagen = tarjeta.querySelector("img").getAttribute("src");
+    
+                const producto = {
+                    nombre,
+                    precio,
+                    bateria,
+                    detalles,
+                    imagen
+                };
+    
+                carrito.push(producto);
+                localStorage.setItem("carrito", JSON.stringify(carrito));
+    
+                contador++;
+                contadorElemento.textContent = contador;
+                contadorElemento.style.display = "inline-block";
+            });
+        });
+    </script>
+
+</body>
+
+</html>
